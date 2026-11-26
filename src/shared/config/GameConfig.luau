@@ -1,0 +1,1 @@
+--Day length, spawn setttings, walk speed, hp defaults etc
