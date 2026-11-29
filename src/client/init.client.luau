@@ -1,3 +1,7 @@
---starts every controller
+-- Entry point for the client: starts every controller
 
-print("Hello world, from client!")
+local Controllers = script.Controllers
+
+local LightingController = require(Controllers.LightingController)
+
+LightingController.Start()
