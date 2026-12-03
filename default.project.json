@@ -21,6 +21,11 @@
     },
 
     "StarterPlayer": {
+      "$properties": {
+        "CameraMode":{
+          "Enum" : 1
+        }
+      },
       "$ignoreUnknownInstances": true,
       "StarterPlayerScripts": {
         "$ignoreUnknownInstances": true,

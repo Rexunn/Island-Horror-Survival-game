@@ -23,6 +23,11 @@ local GameConfig = {
 	-- Player defaults 
 	PlayerMaxHealth = 100,
 	PlayerWalkSpeed = 12,
+
+
+	--Viewmodel sits relvative to camera 
+	--forward is negative z
+	ViewModelOffset = CFrame.new(0, -1.5, -1),
 }
 
 return GameConfig
