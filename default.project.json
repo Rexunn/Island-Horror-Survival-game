@@ -6,7 +6,7 @@
 
     "ReplicatedStorage": {
       "$ignoreUnknownInstances": true,
-      "Shared": {
+      "shared": {
         "$ignoreUnknownInstances": true,
         "$path": "src/shared"
       }

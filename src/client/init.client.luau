@@ -5,3 +5,7 @@ local Controllers = script.Controllers
 local LightingController = require(Controllers.LightingController)
 
 LightingController.Start()
+
+local ViewModelController = require(Controllers.ViewModelController)
+
+ViewModelController.Start()

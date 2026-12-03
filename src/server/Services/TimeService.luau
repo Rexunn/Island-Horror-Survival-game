@@ -4,9 +4,9 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
-local Shared = ReplicatedStorage:WaitForChild("Shared")
-local GameConfig = require(Shared.Config.GameConfig)
-local TimeUtil = require(Shared.Utils.TimeUtil)
+local shared = ReplicatedStorage:WaitForChild("shared")
+local GameConfig = require(shared.config.GameConfig)
+local TimeUtil = require(shared.utils.TimeUtil)
 
 local TimeService = {}
 
