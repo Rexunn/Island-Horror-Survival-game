@@ -27,7 +27,7 @@ local GameConfig = {
 
 	--Viewmodel sits relvative to camera 
 	--forward is negative z
-	ViewModelOffset = CFrame.new(0, -1.5, -1),
+	ViewModelOffset = CFrame.new(0, -1.5, -2),
 }
 
 return GameConfig

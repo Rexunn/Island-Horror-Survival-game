@@ -8,11 +8,15 @@ local shared = ReplicatedStorage:WaitForChild("shared")
 local GameConfig = require(shared.config.GameConfig)
 local rigTemplate = shared:WaitForChild("assets"):WaitForChild("ViewModelRig")
 
+local Players = game:GetService("Players")
+
+local player = Players.LocalPlayer -- the player this client belongs to
+
 local ViewModelController = {}
 
-local viewModel = nil -- our clone of the rig; nil until Start runs
+local viewModel = nil -- our clone of the rig, nil til Start runs
 
--- Make every part purely visual: no collisions, no physics, ignored by raycasts.
+-- every part purely visual atm, no collisions, no physics, ignored by raycasts
 local function prepareParts(rig)
 	for _, part in rig:GetDescendants() do
 		if part:IsA("BasePart") then
@@ -37,12 +41,46 @@ local function update()
 	viewModel:PivotTo(camera.CFrame * GameConfig.ViewModelOffset)
 end
 
+
+-- Copies the player's avatar arm colours onto the viewmodel arms.
+local function applySkin(character)
+	local humanoid = character:WaitForChild("Humanoid")
+	-- The applied description holds the colours the avatar is actually wearing.
+	local description = humanoid:GetAppliedDescription()
+
+	-- Brackets are needed because these names contain a space.
+	viewModel["Left Arm"].Color = description.LeftArmColor
+	viewModel["Right Arm"].Color = description.RightArmColor
+
+    print("Avatar arm colour:", description.LeftArmColor)
+	print("Viewmodel arm colour now:", viewModel["Left Arm"].Color)
+end
+
+-- Runs each time the character spawns. The character exists here,
+-- but its avatar (colours, clothes) may still be loading in.
+local function onCharacterAdded(character)
+	if not player:HasAppearanceLoaded() then
+		player.CharacterAppearanceLoaded:Wait() -- pause this function until it has loaded
+	end
+	applySkin(character)
+end
+
 -- Called once by init.client.luau.
 function ViewModelController.Start()
 	viewModel = rigTemplate:Clone()
 	prepareParts(viewModel)
 	-- Children of the camera exist only on this client and survive respawns.
 	viewModel.Parent = Workspace.CurrentCamera
+
+    --player skin
+    -- Handle every future spawn (including respawns after death).
+	player.CharacterAdded:Connect(onCharacterAdded)
+
+	print("Character:", player.Character, "Appearance loaded:", player:HasAppearanceLoaded())
+	-- If the character already spawned before this ran, handle it now.
+	if player.Character then
+		onCharacterAdded(player.Character)
+	end
 
 	-- Camera priority + 1 = run right after the default camera updates,
 	-- so the arms use THIS frame's camera position, not last frame's.
