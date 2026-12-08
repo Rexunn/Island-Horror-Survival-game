@@ -3,6 +3,8 @@
 
 local Services = script.Services
 
-local TimeService = require(Services.TimeService)
+local HealthService = require(script.Services.HealthService)
+local TimeService = require(script.Services.TimeService)
 
 TimeService.Start()
+HealthService.Start()
