@@ -12,7 +12,7 @@ local HealthService = {}
 
 local function onDeath(player)
     -- tagged print for now
-    print(player.Name .. "Is Dead!")
+    print(player.Name .. " Is Dead!")
     --later hook that services react to
     return
 end
@@ -28,33 +28,38 @@ local function OnCharacterAdded(character)
     --connect died
     local player = Players:GetPlayerFromCharacter(character)
 
-    humanoid.died:Connect(function(player)
+    humanoid.Died:Connect(function()
     onDeath(player)
     end)
-    
+
     print("[HealthService] spawned ", player.Name)
     
     return
 end
 
+
 local function OnPlayerAdded(player)
-    OnCharacterAdded(player.character)
+
+    player.CharacterAdded:Connect(function()
+    OnCharacterAdded(player.Character)
     return
+    end)
+
+    if player.Character then
+        OnCharacterAdded(player.Character) --backup character spawning before connection made
+    end
 end
 
 
 
 function HealthService.Damage(player, amount)
     -- only way to hurt someone
-    
-    player.Characater.Humanoid:TakeDamage(amount)
+    player.Character.Humanoid:TakeDamage(amount)
     return
 end
 
 function HealthService.GetHealth(player)
     -- return current and max hp
-     
-     
     return player.Character.Humanoid.Health,player.Character.Humanoid.MaxHealth
 end 
 
@@ -69,12 +74,18 @@ end
 function HealthService.Start()
     --called by init
     --hooks player and character spawning
-   
-    for _, player in workspace.Players:GetChildren() do
-        Players.PlayerAdded:Connect(function(player)
+    Players.PlayerAdded:Connect(function(player)
             OnPlayerAdded(player)
         end)
+   
+    for _, player in Players:GetPlayers() do
+
+        OnPlayerAdded(player)
     end
+
+    
+
+
     
 end
 

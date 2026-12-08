@@ -31,7 +31,7 @@ local GameConfig = {
 
 	--Hazard tag
 	HazardTag = "Hazard",
-	HazardCD = 7,
+	HazardCD = 3,
 
 	
 }
