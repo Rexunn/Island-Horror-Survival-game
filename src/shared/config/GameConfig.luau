@@ -29,6 +29,10 @@ local GameConfig = {
 	--forward is negative z
 	ViewModelOffset = CFrame.new(0, -1.5, -2),
 
+	--Hazard tag
+	HazardTag = "Hazard",
+	HazardCD = 7,
+
 	
 }
 
