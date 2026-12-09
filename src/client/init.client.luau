@@ -3,9 +3,10 @@
 local Controllers = script.Controllers
 
 local LightingController = require(Controllers.LightingController)
+local ViewModelController = require(Controllers.ViewModelController)
+local HudController = require(Controllers.HudController)
+
 
 LightingController.Start()
-
-local ViewModelController = require(Controllers.ViewModelController)
-
 ViewModelController.Start()
+HudController.Start()

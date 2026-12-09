@@ -12,7 +12,7 @@ local HealthService = {}
 
 local function onDeath(player)
     -- tagged print for now
-    print(player.Name .. " Is Dead!")
+    print("[HealthService] ", player.Name .. " Is Dead!")
     --later hook that services react to
     return
 end
@@ -29,7 +29,9 @@ local function OnCharacterAdded(character)
     local player = Players:GetPlayerFromCharacter(character)
 
     humanoid.Died:Connect(function()
-    onDeath(player)
+    if HealthService.IsDead(player) then
+        onDeath(player)
+    end
     end)
 
     print("[HealthService] spawned ", player.Name)
@@ -51,23 +53,37 @@ local function OnPlayerAdded(player)
 end
 
 
+local function getHumanoid(player)
+	local character = player.Character          -- the player's current character (may be nil)
+	if not character then                      -- nothing to search inside?
+		return nil
+	end
+	return character:GetService("Humanoid") 
+
+end
 
 function HealthService.Damage(player, amount)
     -- only way to hurt someone
-    player.Character.Humanoid:TakeDamage(amount)
+    local humanoid =  getHumanoid(player)
+
+    humanoid:TakeDamage(amount)
     return
 end
 
 function HealthService.GetHealth(player)
     -- return current and max hp
-    return player.Character.Humanoid.Health,player.Character.Humanoid.MaxHealth
+    local humanoid =  getHumanoid(player)
+
+    return humanoid.Health,humanoid.MaxHealth
 end 
 
 function HealthService.IsDead(player)
     -- return True/False
+    local humanoid =  getHumanoid(player)
+
     local dead = player.Character.Humanoid.Health < 1
 
-    return dead
+    return dead --no character means "not in play"or cannot be hit atm
 end 
 
 
