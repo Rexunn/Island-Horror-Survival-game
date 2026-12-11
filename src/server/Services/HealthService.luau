@@ -58,9 +58,10 @@ local function getHumanoid(player)
 	if not character then                      -- nothing to search inside?
 		return nil
 	end
-	return character:GetService("Humanoid") 
+	return character:WaitForChild("Humanoid") 
 
 end
+
 
 function HealthService.Damage(player, amount)
     -- only way to hurt someone
@@ -69,6 +70,7 @@ function HealthService.Damage(player, amount)
     humanoid:TakeDamage(amount)
     return
 end
+
 
 function HealthService.GetHealth(player)
     -- return current and max hp
