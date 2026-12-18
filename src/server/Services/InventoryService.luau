@@ -1,24 +1,24 @@
---owns true inventory
+--owns true inventory (server only). Clients only ever see a copy.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local shared = ReplicatedStorage:WaitForChild("shared")
-local GameConfig = require(shared.config.GameConfig)
-
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
+
+local shared = ReplicatedStorage:WaitForChild("shared")
+local ItemConfig = require(shared.config.ItemConfig)
 
 
 
 local InventoryService = {}
 
+-- player -> their inventory table (made by newInventory). Filled on join, cleared on leave.
+local inventories = {}
+
 
 local function newInventory()
---returns empty {handslots} table
-    local handslots = {
-        slot1 = {},
-        slot2 = {},
-        slot3 = {},
-        slot4 = {},
-        slot5 = {},
-
+--returns an empty inventory: one hand + the hotbar slots
+    return {
+        hand = nil,  -- what's held right now (nil = empty hand)
+        slots = {},  -- hotbar, index 1 to ItemConfig.HotbarSize; each filled slot = { itemId, count }
     }
 end
 
@@ -29,24 +29,37 @@ end
 
 local function setupPickup(part)
 --give tagged world item a proximity prompt
---let's only check what the player is looking directly at and is in range to reach
+--range + line of sight are handled by the prompt itself (MaxActivationDistance, RequiresLineOfSight)
 end
 
 function InventoryService.GetCount(player, ItemId)
-
+--return how many of ItemId this player has (hand + all slots)
 
 
 end
 
 
 function InventoryService.Start()
-    Players.PlayerAdded:Connect(function(player)
-            
-        end)
-   
-    for _, player in Players:GetPlayers() do
+--called by init: give every player an inventory, set up every tagged pickup
 
-        
+    -- players: listen for new ones, then handle anyone already here
+    Players.PlayerAdded:Connect(function(player)
+        inventories[player] = newInventory()
+    end)
+
+    for _, player in Players:GetPlayers() do
+        inventories[player] = newInventory()
+    end
+
+    Players.PlayerRemoving:Connect(function(player)
+        inventories[player] = nil -- don't keep inventories of players who left
+    end)
+
+    -- pickups: same tag pattern as HazardService
+    CollectionService:GetInstanceAddedSignal(ItemConfig.PickupTag):Connect(setupPickup)
+
+    for _, part in CollectionService:GetTagged(ItemConfig.PickupTag) do
+        setupPickup(part)
     end
 end
 

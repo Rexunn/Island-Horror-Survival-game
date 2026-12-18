@@ -4,14 +4,16 @@ local ItemConfig = {
 
     MaxStack = 3,
 
-    PickupTag = "PickUp", --attribute "ItemId"
+    -- world items: tag "PickUp" + a string attribute "ItemId" matching a key in Items (e.g. "wood")
+    PickupTag = "PickUp",
 
+    -- the key IS the item id ("wood", "stone"); fields hold info about that item
     Items = {
         wood = {
-            ItemId = 1,
+            displayName = "Wood", -- shown on the pickup prompt
         },
         stone = {
-            ItemId = 2,
+            displayName = "Stone",
         },
     },
 
